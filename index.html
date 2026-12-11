@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skrējēja vidējais ātrums</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 420px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f4f6f8;
+      color: #222;
+    }
+    .kartina {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      font-size: 1.3rem;
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    #rezultats {
+      margin-top: 18px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="kartina">
+    <h1>Vidējā ātruma kalkulators</h1>
+
+    <label for="distance">Distance (metros):</label>
+    <input type="number" id="distance" step="any" min="0.01" placeholder="Piem., 100">
+
+    <label for="laiks">Laiks (sekundēs):</label>
+    <input type="number" id="laiks" step="any" min="0.01" placeholder="Piem., 12.34">
+
+    <button type="button" onclick="aprekinatAtrumu()">Aprēķināt</button>
+
+    <div id="rezultats"></div>
+  </div>
+
+  <script>
+    function aprekinatAtrumu() {
+      const distance = parseFloat(document.getElementById("distance").value);
+      const laiks = parseFloat(document.getElementById("laiks").value);
+      const rezultatsEl = document.getElementById("rezultats");
+
+      if (isNaN(distance) || isNaN(laiks) || distance <= 0 || laiks <= 0) {
+        rezultatsEl.textContent = "Lūdzu, ievadi korektu distanci un laiku (lielāku par 0).";
+        return;
+      }
+
+      const atrums = distance / laiks;
+      const noapaljots = atrums.toFixed(2);
+
+      rezultatsEl.textContent = `Vidējais ātrums: ${noapaljots} m/s`;
+    }
+  </script>
+</body>
+</html>
